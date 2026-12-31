@@ -1,0 +1,415 @@
+:root {
+  --bg-cream: #f7efe5;
+  --paper: #fffaf3;
+  --gold: #c89b5e;
+  --rose: #c96f7b;
+  --ink: #3c2f2f;
+  --muted: #6e5a5a;
+  --shadow: 0 18px 40px rgba(60, 47, 47, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Hind Siliguri', sans-serif;
+  background: radial-gradient(circle at top left, #fff8f0, #f2e4d5 55%, #ead6c3);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#floatingCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ন্যাভিগেশন বার */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: rgba(255, 250, 243, 0.78);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(200, 155, 94, 0.25);
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--rose);
+}
+
+.nav-dots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  border: 1px solid rgba(200, 155, 94, 0.4);
+  background: transparent;
+  color: var(--ink);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
+}
+
+/* মেইন কন্টেইনার */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+.page {
+  display: none;
+  animation: fadeSlide 0.55s ease forwards;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* পেজ ১: হিরো কার্ড */
+.hero-card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(200, 155, 94, 0.35);
+  border-radius: 26px;
+  padding: 60px 30px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.sticky-note {
+  position: absolute;
+  background: #fdf2b8;
+  color: #4b3d2b;
+  padding: 12px 16px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.25rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+
+.left-note {
+  top: 24px;
+  left: 26px;
+  transform: rotate(-8deg);
+}
+
+.right-note {
+  top: 24px;
+  right: 26px;
+  transform: rotate(7deg);
+}
+
+.script-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(3.2rem, 8vw, 5.2rem);
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.small-script {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  color: var(--rose);
+}
+
+.subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.bn-tagline {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.bn-desc {
+  max-width: 560px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.counter-box {
+  display: inline-flex;
+  gap: 16px;
+  background: #fff4e8;
+  border: 1px solid rgba(200, 155, 94, 0.35);
+  padding: 16px 26px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.counter-box div {
+  display: flex;
+  flex-direction: column;
+  min-width: 62px;
+}
+
+.counter-box span {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--rose);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-box small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.counter-note {
+  font-size: 0.9rem;
+  color: var(--gold);
+  margin-bottom: 26px;
+}
+
+/* বাটন */
+.primary-btn,
+.secondary-btn,
+.love-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--rose), #b85866);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(201, 111, 123, 0.3);
+}
+
+.secondary-btn {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid rgba(200, 155, 94, 0.45);
+}
+
+.love-btn {
+  background: linear-gradient(135deg, #d87a87, #c89b5e);
+  color: #fff;
+  margin-top: 18px;
+  box-shadow: 0 10px 22px rgba(200, 155, 94, 0.32);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.love-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* পেজ ২: পোলারয়েড গ্রিড */
+.section-title {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 34px;
+}
+
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.polaroid {
+  background: #fff;
+  padding: 14px 14px 20px;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  transition: transform 0.35s ease;
+}
+
+.polaroid:hover {
+  transform: scale(1.04) rotate(0deg) !important;
+}
+
+.tilt-left { transform: rotate(-3deg); }
+.tilt-right { transform: rotate(3deg); }
+.tilt-slight { transform: rotate(-1.5deg); }
+
+.art-frame {
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.scene-svg {
+  width: 100%;
+  display: block;
+}
+
+.caption {
+  text-align: center;
+  font-family: 'Dancing Script', 'Hind Siliguri', cursive;
+  font-size: 1.25rem;
+  margin-top: 12px;
+  color: var(--ink);
+}
+
+.rain-drops {
+  animation: rainFall 1.4s linear infinite;
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-10px); opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { transform: translateY(18px); opacity: 0.2; }
+}
+
+.steam {
+  animation: steamUp 2.2s ease-in-out infinite;
+}
+
+@keyframes steamUp {
+  0% { transform: translateY(4px); opacity: 0.2; }
+  50% { opacity: 0.9; }
+  100% { transform: translateY(-8px); opacity: 0; }
+}
+
+/* পেজ ৩: টাইমলাইন */
+.timeline {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.timeline-item {
+  background: var(--paper);
+  border-left: 4px solid var(--rose);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+
+.year-badge {
+  display: inline-block;
+  background: rgba(200, 155, 94, 0.2);
+  color: #8c642e;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.timeline-item h3 {
+  margin-bottom: 6px;
+}
+
+.timeline-item p {
+  color: var(--muted);
+}
+
+/* পেজ ৪: চিঠি */
+.letter-card {
+  background: var(--paper);
+  border: 1px solid rgba(200, 155, 94, 0.35);
+  border-radius: 24px;
+  padding: 46px 32px;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+}
+
+.letter-text {
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: var(--ink);
+  margin: 18px 0;
+}
+
+.letter-sign {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.surprise-msg {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: #fff0f2;
+  border: 1px dashed var(--rose);
+  border-radius: 12px;
+  color: var(--rose);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.page-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .sticky-note {
+    display: none;
+  }
+  .top-bar {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-card {
+    padding: 42px 20px;
+  }
+}

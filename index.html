@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MISH • Since 8 July 2024</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ব্যাকগ্রাউন্ডে ভাসমান হার্ট ও আলো -->
+  <canvas id="floatingCanvas"></canvas>
+
+  <!-- ন্যাভিগেশন / পেজ কন্ট্রোল -->
+  <header class="top-bar">
+    <div class="brand">♡ M I S H</div>
+    <nav class="nav-dots">
+      <button class="nav-btn active" data-target="page-1">শুরু</button>
+      <button class="nav-btn" data-target="page-2">স্মৃতিগুলো</button>
+      <button class="nav-btn" data-target="page-3">টাইমলাইন</button>
+      <button class="nav-btn" data-target="page-4">চিঠি</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- পেজ ১: হিরো / ওয়েলকাম -->
+    <section id="page-1" class="page active">
+      <div class="hero-card">
+        <div class="sticky-note left-note">I Love You,<br>Mish!</div>
+        <div class="sticky-note right-note">8 July 2024<br>• Forever •</div>
+
+        <h1 class="script-title">♡ MISH ♡</h1>
+        <p class="subtitle">My Mish, My World</p>
+        <p class="bn-tagline">৮ জুলাই ২০২৪ থেকে আমাদের পথচলা</p>
+        <p class="bn-desc">প্রতিটি সেকেন্ড, প্রতিটি হাসি, প্রতিটি চায়ের কাপ আর প্রতিটি আগামীর স্বপ্ন তুমিই।</p>
+
+        <!-- লাইভ কাউন্টার (দিন, ঘণ্টা, সেকেন্ড) -->
+        <div class="counter-box" id="loveCounter">
+          <div><span id="daysCount">0</span><small>দিন</small></div>
+          <div><span id="hoursCount">00</span><small>ঘণ্টা</small></div>
+          <div><span id="secsCount">00</span><small>সেকেন্ড</small></div>
+        </div>
+        <p class="counter-note">৮ জুলাই ২০২৪ থেকে একসাথে কাটানো প্রতিটি মুহূর্ত...</p>
+
+        <button class="primary-btn" onclick="goToPage('page-2')">আমাদের স্মৃতিগুলো দেখো →</button>
+      </div>
+    </section>
+
+    <!-- পেজ ২: অটো-জেনারেটেড পোলারয়েড মেমোরি গ্যালারি -->
+    <section id="page-2" class="page">
+      <h2 class="section-title">Memories of Us</h2>
+      <p class="section-sub">প্রতিটি মুহূর্তে তোমাকে নতুন করে ভালোবেসেছি</p>
+
+      <div class="polaroid-grid">
+        <!-- পোলারয়েড ১: বৃষ্টির দিন ২০২৬ -->
+        <div class="polaroid tilt-left">
+          <div class="art-frame rain-scene">
+            <svg viewBox="0 0 260 220" class="scene-svg">
+              <defs>
+                <linearGradient id="rainSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b5368"/>
+                  <stop offset="100%" stop-color="#89a7b8"/>
+                </linearGradient>
+              </defs>
+              <rect width="260" height="220" fill="url(#rainSky)"/>
+              <!-- ছাতা -->
+              <path d="M55,105 Q130,30 205,105 Z" fill="#e8eef2" stroke="#2c3e50" stroke-width="3"/>
+              <line x1="130" y1="105" x2="130" y2="180" stroke="#2c3e50" stroke-width="4"/>
+              <!-- যুগল সিলুয়েট -->
+              <circle cx="105" cy="128" r="18" fill="#233140"/>
+              <path d="M80,220 Q105,148 130,220 Z" fill="#2c4a63"/>
+              <circle cx="152" cy="134" r="17" fill="#233140"/>
+              <path d="M128,220 Q152,152 178,220 Z" fill="#c97b84"/>
+              <!-- বৃষ্টির ফোঁটা -->
+              <g class="rain-drops" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round">
+                <line x1="30" y1="20" x2="22" y2="42"/>
+                <line x1="80" y1="10" x2="72" y2="32"/>
+                <line x1="210" y1="25" x2="202" y2="47"/>
+                <line x1="240" y1="80" x2="232" y2="102"/>
+                <line x1="25" y1="120" x2="17" y2="142"/>
+                <line x1="225" y1="150" x2="217" y2="172"/>
+              </g>
+            </svg>
+          </div>
+          <p class="caption">বৃষ্টির দিনে ভেজা... ২০২৬</p>
+        </div>
+
+        <!-- পোলারয়েড ২: চা ও গল্প -->
+        <div class="polaroid tilt-right">
+          <div class="art-frame tea-scene">
+            <svg viewBox="0 0 260 220" class="scene-svg">
+              <defs>
+                <linearGradient id="teaBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4e342e"/>
+                  <stop offset="100%" stop-color="#a1887f"/>
+                </linearGradient>
+              </defs>
+              <rect width="260" height="220" fill="url(#teaBg)"/>
+              <!-- ওয়ার্ম লাইট -->
+              <circle cx="70" cy="40" r="22" fill="rgba(255, 224, 130, 0.35)"/>
+              <circle cx="70" cy="40" r="8" fill="#ffe082"/>
+              <circle cx="190" cy="40" r="22" fill="rgba(255, 224, 130, 0.35)"/>
+              <circle cx="190" cy="40" r="8" fill="#ffe082"/>
+              <!-- টেবিল -->
+              <rect x="30" y="155" width="200" height="14" rx="5" fill="#6d4c41"/>
+              <!-- চায়ের কাপ ১ ও ২ -->
+              <rect x="85" y="132" width="26" height="23" rx="4" fill="#fff8e1"/>
+              <rect x="149" y="132" width="26" height="23" rx="4" fill="#fff8e1"/>
+              <path d="M111,138 Q120,143 111,149" fill="none" stroke="#fff8e1" stroke-width="3"/>
+              <path d="M175,138 Q184,143 175,149" fill="none" stroke="#fff8e1" stroke-width="3"/>
+              <!-- ধোঁয়া -->
+              <path class="steam" d="M95,126 Q90,115 98,104" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="steam" d="M162,126 Q167,115 159,104" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- ছোট হার্ট -->
+              <path d="M130,108 C130,100 118,98 118,108 C118,116 130,124 130,124 C130,124 142,116 142,108 C142,98 130,100 130,108 Z" fill="#ff8a80"/>
+            </svg>
+          </div>
+          <p class="caption">এক কাপ চা ও আমাদের গল্প • ২০২৫</p>
+        </div>
+
+        <!-- পোলারয়েড ৩: ফেয়ারি লাইটস ২০২৬ -->
+        <div class="polaroid tilt-slight">
+          <div class="art-frame night-scene">
+            <svg viewBox="0 0 260 220" class="scene-svg">
+              <defs>
+                <linearGradient id="eveningSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2c1e35"/>
+                  <stop offset="65%" stop-color="#7c4764"/>
+                  <stop offset="100%" stop-color="#e59866"/>
+                </linearGradient>
+              </defs>
+              <rect width="260" height="220" fill="url(#eveningSky)"/>
+              <!-- আলোকসজ্জা -->
+              <path d="M0,35 Q130,85 260,35" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+              <circle cx="40" cy="48" r="5" fill="#ffd54f"/>
+              <circle cx="90" cy="60" r="6" fill="#ffecb3"/>
+              <circle cx="130" cy="63" r="6" fill="#ffd54f"/>
+              <circle cx="170" cy="60" r="5" fill="#ffecb3"/>
+              <circle cx="220" cy="48" r="6" fill="#ffd54f"/>
+              <!-- রাস্তা ও যুগল -->
+              <polygon points="85,220 175,220 148,140 112,140" fill="rgba(255,236,179,0.28)"/>
+              <circle cx="116" cy="135" r="10" fill="#1b1420"/>
+              <rect x="108" y="145" width="16" height="42" rx="6" fill="#1b1420"/>
+              <circle cx="144" cy="138" r="9.5" fill="#1b1420"/>
+              <path d="M133,190 L144,148 L155,190 Z" fill="#1b1420"/>
+            </svg>
+          </div>
+          <p class="caption">Together Always • 2026</p>
+        </div>
+      </div>
+
+      <div class="page-actions">
+        <button class="secondary-btn" onclick="goToPage('page-1')">← পেছনে</button>
+        <button class="primary-btn" onclick="goToPage('page-3')">আমাদের টাইমলাইন →</button>
+      </div>
+    </section>
+
+    <!-- পেজ ৩: ২০২৪ - ২০২৬ টাইমলাইন -->
+    <section id="page-3" class="page">
+      <h2 class="section-title">আমাদের পথচলার গল্প</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="year-badge">৮ জুলাই, ২০২৪</span>
+          <h3>শুরুটা ছিল স্বপ্নের মতো</h3>
+          <p>২০২৪ সালের ৮ জুলাই—যে দিন থেকে আমার প্রতিটি দিন, ঘণ্টা আর সেকেন্ড শুধু তোমার নামেই লেখা হতে শুরু করল।</p>
+        </div>
+        <div class="timeline-item">
+          <span class="year-badge">২০২৫</span>
+          <h3>এক কাপ চা ও অসংখ্য আড্ডা</h3>
+          <p>একসাথে চা খাওয়া, ঘণ্টার পর ঘণ্টা গল্প, ছোটখাটো অভিমান আর তার চেয়েও বড় ভালোবাসায় ভরে থাকা একটা বছর।</p>
+        </div>
+        <div class="timeline-item">
+          <span class="year-badge">২০২৬</span>
+          <h3>বৃষ্টিভেজা দিন ও আগামীর সব স্বপ্ন</h3>
+          <p>একসাথে বৃষ্টিতে ভেজা সেই সুন্দর মুহূর্তগুলো আর আজ অবধি পাশে থাকার এই প্রতিশ্রুতি—মিশ, তোমাকে ছাড়া কোনো ভবিষ্যৎ ভাবতেই পারি না।</p>
+        </div>
+      </div>
+
+      <div class="page-actions">
+        <button class="secondary-btn" onclick="goToPage('page-2')">← পেছনে</button>
+        <button class="primary-btn" onclick="goToPage('page-4')">তোমার জন্য একটি চিঠি →</button>
+      </div>
+    </section>
+
+    <!-- পেজ ৪: ভালোবাসার চিঠি ও সারপ্রাইজ বাটন -->
+    <section id="page-4" class="page">
+      <div class="letter-card">
+        <h2 class="script-title small-script">Dear Mish,</h2>
+        <p class="letter-text">
+          ৮ জুলাই ২০২৪ থেকে শুরু করে আজকের এই মুহূর্ত পর্যন্ত তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ হয়ে আছো। 
+          আমার ভালো সময়ে যেমন তুমি হাসি ছড়িয়েছো, কঠিন সময়েও ঠিক তেমনভাবেই পাশে থেকেছো। 
+          এই পথচলাটা কেবল শুরু, আমি আমার বাকিটা জীবন এভাবেই তোমার হাত ধরে কাটাতে চাই।
+        </p>
+        <p class="letter-sign">— তোমারই প্রিয় মানুষ</p>
+
+        <button class="love-btn" id="surpriseBtn">মিশের জন্য স্পেশাল সারপ্রাইজ ♡</button>
+        <p id="surpriseMsg" class="surprise-msg hidden">
+          হ্যাপি নিউ ইয়ার, আমার মিশ! ৮ জুলাই ২০২৪ থেকে সারাজীবন তুমিই আমার পুরো পৃথিবী। ✨❤️
+        </p>
+      </div>
+
+      <div class="page-actions">
+        <button class="secondary-btn" onclick="goToPage('page-3')">← পেছনে</button>
+        <button class="primary-btn" onclick="goToPage('page-1')">শুরুতে ফিরে যাও ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
